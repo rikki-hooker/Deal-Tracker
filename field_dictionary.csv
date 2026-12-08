@@ -1,0 +1,67 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: field_dictionary.csv>
+index,id,label,kind,section
+0,f01,Property Address,text,Details
+1,f02,Client Name,text,Details
+2,f03,Deal Status,text,Details
+3,f04,Side,text,Details
+4,f05,Closing Date,date,Details
+5,purchase_price,Purchase Price,currency,Details
+6,f07,Seller consultation Scheduled,task,Pre-listing
+7,f08,Seller consultation Follow Up Sent,task,Pre-listing
+8,f09,Listing Agreement Sent,task,Pre-listing
+9,f10,Listing Agreement Signed,task,Pre-listing
+10,f11,Seller disclosures Sent,task,Pre-listing
+11,f12,Seller disclosures Signed,task,Pre-listing
+12,f13,Pre-List Inspection / Repairs Scheduled,task,Pre-listing
+13,f14,Pre-List Inspection / Repairs Conducted,task,Pre-listing
+14,f15,Pre-List Inspection / Repairs Completed,task,Pre-listing
+15,f16,Photography And Marketing Scheduled,task,Pre-listing
+16,f17,Photography And Marketing Completed,task,Pre-listing
+17,f18,Sign Install Scheduled,task,Pre-listing
+18,f19,Sign Install Completed,task,Pre-listing
+19,f20,Listing Load Added,task,Pre-listing
+20,f21,Flyers + Marketing Ordered,task,Pre-listing
+21,f22,Flyers + Marketing Picked Up,task,Pre-listing
+22,f23,Listing Live In MLS Completed,task,Pre-listing
+23,f24,Open Houses Scheduled,task,Live listing
+24,f25,Additional Open Houses Scheduled,task,Live listing
+25,f26,Earnest Money Delivery + Instructions Sent,task,Earnest money
+26,f27,Earnest Money Due,date,Earnest money
+27,f28,Earnest Money Delivered,task,Earnest money
+28,f29,Seller Disclosures Delivered,task,Due diligence
+29,f30,Seller Disclosures Signed,task,Due diligence
+30,f31,LBP + Asbestos Disclosures Apply,condition,Due diligence
+31,f32,Tank Locate Applies,condition,Due diligence
+32,f33,Buyer Standard Inspections Scheduled,task,Due diligence
+33,f34,Buyer Standard Inspection Conducted,task,Due diligence
+34,f35,Inspections Due,date,Due diligence
+35,f36,Additional Inspections Needed,condition,Due diligence
+36,f37,Additional Inspections Scheduled,task,Due diligence
+37,f38,Additional Inspections Conducted,task,Due diligence
+38,f39,Inspections Completed,task,Due diligence
+39,f40,Title Report Received,task,Due diligence
+40,f41,Title Report Reviewed,task,Due diligence
+41,f42,HOA?,condition,Due diligence
+42,f43,Hoa Documents Received (If Applicable) ,task,Due diligence
+43,f44,Hoa Documents Reviewed (If Applicable) ,task,Due diligence
+44,f45,Appraisal Needed,condition,Financing
+45,f46,Appraisal Due,date,Financing
+46,f47,Appraisal Ordered,task,Financing
+47,f48,Appraisal Scheduled,task,Financing
+48,f49,Appraisal In,task,Financing
+49,f50,Loan / Financing Contingency Applies,condition,Financing
+50,f51,Conditional Approval Issued,task,Financing
+51,f52,Clear To Close,task,Financing
+52,f53,Repair Completion Deadline,date,Repairs
+53,f54,Repairs Scheduled,task,Repairs
+54,f55,Repairs Completed,task,Repairs
+55,f56,Signing Appointment Scheduled,task,Closing
+56,f57,Closed,task,Closing
+57,f58,Keys / Possession Scheduled,task,Closing
+58,f59,Sign + Lockbox Removal Scheduled,task,Closing
+59,f60,MLS Marked Closed,task,Post-closing
+60,f61,FUB Stage Closed + address added,task,Post-closing
+61,f62,"FUB Address, Anniversary, and Deal Updated",task,Post-closing
+62,f63,Client Follow-Up + Referral / Review Ask Completed,task,Post-closing
+63,postcard_mailed,Post Card Mailed,task,Post-closing
