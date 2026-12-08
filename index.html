@@ -1,0 +1,539 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team Elysse Transaction Manager</title><style>body{font:15px system-ui;background:#f4f5f2;color:#20332e;margin:0}header{background:#20332e;color:white;padding:24px}main{max-width:1200px;margin:auto;padding:24px}button,input,select{font:inherit;padding:9px;border:1px solid #bcc9c2;border-radius:6px;background:white}button{cursor:pointer}button.active{background:#20332e;color:white}article,details{background:white;border:1px solid #dce2dd;border-radius:10px;padding:16px;margin:12px 0}summary{cursor:pointer;font-weight:700}label{display:grid;grid-template-columns:1fr minmax(130px, 40%);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}progress{width:100%;accent-color:#427b61}.muted{color:#62736b}h2{margin:0 0 8px}nav{display:flex;gap:8px;flex-wrap:wrap}#search{flex:1}</style><header><b>TEAM ELYSSE</b><h1>Transaction Manager</h1><div>Fictional demo data · no live FUB connection</div></header><main><nav><button id="active">Active Deals</button><button id="closed">Closed Deals</button><input id="search" placeholder="Search property or client"><button id="export">Export local data</button><button id="reset">Reset local edits</button></nav><div id="list"></div><div id="detail"></div></main><script>const seed={
+  "fields": [
+    {
+      "id": "f01",
+      "label": "Property Address",
+      "kind": "text",
+      "section": "Details"
+    },
+    {
+      "id": "f02",
+      "label": "Client Name",
+      "kind": "text",
+      "section": "Details"
+    },
+    {
+      "id": "f03",
+      "label": "Deal Status",
+      "kind": "text",
+      "section": "Details"
+    },
+    {
+      "id": "f04",
+      "label": "Side",
+      "kind": "text",
+      "section": "Details"
+    },
+    {
+      "id": "f05",
+      "label": "Closing Date",
+      "kind": "date",
+      "section": "Details"
+    },
+    {
+      "id": "purchase_price",
+      "label": "Purchase Price",
+      "kind": "currency",
+      "section": "Details"
+    },
+    {
+      "id": "f07",
+      "label": "Seller consultation Scheduled",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f08",
+      "label": "Seller consultation Follow Up Sent",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f09",
+      "label": "Listing Agreement Sent",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f10",
+      "label": "Listing Agreement Signed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f11",
+      "label": "Seller disclosures Sent",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f12",
+      "label": "Seller disclosures Signed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f13",
+      "label": "Pre-List Inspection / Repairs Scheduled",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f14",
+      "label": "Pre-List Inspection / Repairs Conducted",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f15",
+      "label": "Pre-List Inspection / Repairs Completed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f16",
+      "label": "Photography And Marketing Scheduled",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f17",
+      "label": "Photography And Marketing Completed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f18",
+      "label": "Sign Install Scheduled",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f19",
+      "label": "Sign Install Completed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f20",
+      "label": "Listing Load Added",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f21",
+      "label": "Flyers + Marketing Ordered",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f22",
+      "label": "Flyers + Marketing Picked Up",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f23",
+      "label": "Listing Live In MLS Completed",
+      "kind": "task",
+      "section": "Pre-listing"
+    },
+    {
+      "id": "f24",
+      "label": "Open Houses Scheduled",
+      "kind": "task",
+      "section": "Live listing"
+    },
+    {
+      "id": "f25",
+      "label": "Additional Open Houses Scheduled",
+      "kind": "task",
+      "section": "Live listing"
+    },
+    {
+      "id": "f26",
+      "label": "Earnest Money Delivery + Instructions Sent",
+      "kind": "task",
+      "section": "Earnest money"
+    },
+    {
+      "id": "f27",
+      "label": "Earnest Money Due",
+      "kind": "date",
+      "section": "Earnest money"
+    },
+    {
+      "id": "f28",
+      "label": "Earnest Money Delivered",
+      "kind": "task",
+      "section": "Earnest money"
+    },
+    {
+      "id": "f29",
+      "label": "Seller Disclosures Delivered",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f30",
+      "label": "Seller Disclosures Signed",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f31",
+      "label": "LBP + Asbestos Disclosures Apply",
+      "kind": "condition",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f32",
+      "label": "Tank Locate Applies",
+      "kind": "condition",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f33",
+      "label": "Buyer Standard Inspections Scheduled",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f34",
+      "label": "Buyer Standard Inspection Conducted",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f35",
+      "label": "Inspections Due",
+      "kind": "date",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f36",
+      "label": "Additional Inspections Needed",
+      "kind": "condition",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f37",
+      "label": "Additional Inspections Scheduled",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f38",
+      "label": "Additional Inspections Conducted",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f39",
+      "label": "Inspections Completed",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f40",
+      "label": "Title Report Received",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f41",
+      "label": "Title Report Reviewed",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f42",
+      "label": "HOA?",
+      "kind": "condition",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f43",
+      "label": "Hoa Documents Received (If Applicable) ",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f44",
+      "label": "Hoa Documents Reviewed (If Applicable) ",
+      "kind": "task",
+      "section": "Due diligence"
+    },
+    {
+      "id": "f45",
+      "label": "Appraisal Needed",
+      "kind": "condition",
+      "section": "Financing"
+    },
+    {
+      "id": "f46",
+      "label": "Appraisal Due",
+      "kind": "date",
+      "section": "Financing"
+    },
+    {
+      "id": "f47",
+      "label": "Appraisal Ordered",
+      "kind": "task",
+      "section": "Financing"
+    },
+    {
+      "id": "f48",
+      "label": "Appraisal Scheduled",
+      "kind": "task",
+      "section": "Financing"
+    },
+    {
+      "id": "f49",
+      "label": "Appraisal In",
+      "kind": "task",
+      "section": "Financing"
+    },
+    {
+      "id": "f50",
+      "label": "Loan / Financing Contingency Applies",
+      "kind": "condition",
+      "section": "Financing"
+    },
+    {
+      "id": "f51",
+      "label": "Conditional Approval Issued",
+      "kind": "task",
+      "section": "Financing"
+    },
+    {
+      "id": "f52",
+      "label": "Clear To Close",
+      "kind": "task",
+      "section": "Financing"
+    },
+    {
+      "id": "f53",
+      "label": "Repair Completion Deadline",
+      "kind": "date",
+      "section": "Repairs"
+    },
+    {
+      "id": "f54",
+      "label": "Repairs Scheduled",
+      "kind": "task",
+      "section": "Repairs"
+    },
+    {
+      "id": "f55",
+      "label": "Repairs Completed",
+      "kind": "task",
+      "section": "Repairs"
+    },
+    {
+      "id": "f56",
+      "label": "Signing Appointment Scheduled",
+      "kind": "task",
+      "section": "Closing"
+    },
+    {
+      "id": "f57",
+      "label": "Closed",
+      "kind": "task",
+      "section": "Closing"
+    },
+    {
+      "id": "f58",
+      "label": "Keys / Possession Scheduled",
+      "kind": "task",
+      "section": "Closing"
+    },
+    {
+      "id": "f59",
+      "label": "Sign + Lockbox Removal Scheduled",
+      "kind": "task",
+      "section": "Closing"
+    },
+    {
+      "id": "f60",
+      "label": "MLS Marked Closed",
+      "kind": "task",
+      "section": "Post-closing"
+    },
+    {
+      "id": "f61",
+      "label": "FUB Stage Closed + address added",
+      "kind": "task",
+      "section": "Post-closing"
+    },
+    {
+      "id": "f62",
+      "label": "FUB Address, Anniversary, and Deal Updated",
+      "kind": "task",
+      "section": "Post-closing"
+    },
+    {
+      "id": "f63",
+      "label": "Client Follow-Up + Referral / Review Ask Completed",
+      "kind": "task",
+      "section": "Post-closing"
+    },
+    {
+      "id": "postcard_mailed",
+      "label": "Post Card Mailed",
+      "kind": "task",
+      "section": "Post-closing"
+    }
+  ],
+  "records": [
+    {
+      "key": "demo-1",
+      "tab": "Active Deals",
+      "row": 1,
+      "fubId": null,
+      "values": [
+        "101 Example Street (fictional)",
+        "Demo Client 1",
+        "Pending",
+        "Buyer",
+        "2026-12-28",
+        510000,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        null,
+        true,
+        false,
+        false,
+        "No",
+        "No",
+        false,
+        false,
+        null,
+        "No",
+        false,
+        false,
+        false,
+        false,
+        false,
+        "No",
+        false,
+        false,
+        "No",
+        null,
+        false,
+        false,
+        false,
+        "No",
+        false,
+        false,
+        null,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "key": "demo-2",
+      "tab": "Closed Deals",
+      "row": 2,
+      "fubId": null,
+      "values": [
+        "102 Example Street (fictional)",
+        "Demo Client 2",
+        "Closed",
+        "Seller",
+        "2026-12-28",
+        520000,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        null,
+        true,
+        false,
+        false,
+        "No",
+        "No",
+        false,
+        false,
+        null,
+        "No",
+        false,
+        false,
+        false,
+        false,
+        false,
+        "No",
+        false,
+        false,
+        "No",
+        null,
+        false,
+        false,
+        false,
+        "No",
+        false,
+        false,
+        null,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}; const excluded=v=>['waived','not applicable','n/a'].includes(String(v).toLowerCase());
+const no=v=>v===false||String(v).toLowerCase()==='no';
+function progress(fields,v){let done=0,total=0,review=0;fields.forEach((f,i)=>{if(f.kind!=='task')return;let skip=(i>=6&&i<=24||i===58||i===59)&&v[3]==='Buyer';if([42,43].includes(i)&&no(v[41]))skip=true;if([36,37].includes(i)&&no(v[35]))skip=true;if([46,47,48].includes(i)&&no(v[44]))skip=true;if([50,51].includes(i)&&no(v[49]))skip=true;if([53,54].includes(i)&&(String(v[53]).toLowerCase()==='no'||excluded(v[52])))skip=true;if(skip||excluded(v[i]))return;total++;if(v[i]===true||v[i]==='Completed')done++;if(v[i]==null)review++;});return {done,total,review,percent:total?Math.round(100*done/total):null};}
+if(typeof module!=='undefined')module.exports={progress};
+
+let data=structuredClone(seed);try{let saved=localStorage.getItem('team-elysse-fub-review-demo-v1');if(saved)data=JSON.parse(saved);else{let old=localStorage.getItem('team-elysse-fub-review-unused');if(old){let prior=JSON.parse(old);for(let r of data.records){let q=prior.records.find(x=>x.key===r.key);if(q&&q.values.length===63){let price=r.values[5];r.values=q.values.slice();r.values[5]=price;r.values.push(null)}}}}}catch(e){}let tab='Active Deals',selected=null;const $=id=>document.getElementById(id);function el(tag,text,parent){let n=document.createElement(tag);if(text!=null)n.textContent=text;if(parent)parent.append(n);return n}function save(){try{localStorage.setItem('team-elysse-fub-review-demo-v1',JSON.stringify(data))}catch(e){alert('Local storage unavailable; export to retain edits.')}}function render(){ $('active').className=tab==='Active Deals'?'active':'';$('closed').className=tab==='Closed Deals'?'active':'';$('list').replaceChildren();$('detail').replaceChildren();for(let r of data.records.filter(r=>(r.values[2]==='Closed'?'Closed Deals':'Active Deals')===tab&&r.values.slice(0,2).join(' ').toLowerCase().includes($('search').value.toLowerCase()))){let a=el('article',null,$('list'));el('h2',r.values[0],a);el('div',r.values[1]+' · '+r.values[3]+' · '+r.values[2]+' · '+(r.fubId?'FUB candidate #'+r.fubId:'Unmatched'),a);let p=progress(data.fields,r.values);el('p',`${p.percent??'—'}% · ${p.done}/${p.total} tasks · ${p.review} blank applicable tasks`,a);let b=el('button','Open checklist',a);b.onclick=()=>{selected=r.key;detail(r)}}}function dateDisplay(v){if(typeof v==='number')v=new Date(Date.UTC(1899,11,30)+v*86400000).toISOString().slice(0,10);let m=String(v??'').match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/);return m?m[2]+'/'+m[3]+'/'+m[1].slice(2):v??''}function detail(r){let root=$('detail');root.replaceChildren();el('h2',r.values[0],root);let stats=el('p','',root);function update(){let p=progress(data.fields,r.values);stats.textContent=`Progress: ${p.percent??'—'}% (${p.done}/${p.total}) · ${p.review} blank tasks`;save()}let groups={};data.fields.forEach((f,i)=>{if(!groups[f.section]){let d=el('details',null,root);d.open=true;el('summary',f.section,d);groups[f.section]=d}let l=el('label',f.label,groups[f.section]);if(f.kind==='progress'){el('span','Calculated above',l);return}let v=r.values[i],input;if(f.kind==='task'||f.kind==='condition'){input=el('select',null,l);let opts=f.kind==='task'?['','Not started','In progress','Completed','Waived','Not applicable']:['','Yes','No','TBD','Waived','Not applicable'];if(v!=null&&typeof v!=='boolean'&&!opts.includes(String(v)))opts.push(String(v));for(let o of opts){let n=el('option',o||'Unrecorded',input);n.value=o}input.value=v===true?(f.kind==='task'?'Completed':'Yes'):v===false?(f.kind==='task'?'Not started':'No'):v??''}else{input=el('input',null,l);if(f.kind==='date'){v=dateDisplay(v);input.placeholder='MM/DD/YY or Waived / N/A'}if(f.kind==='currency'){input.inputMode='decimal';v=v==null?'':Number(v).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2})}input.value=v??''}input.onchange=()=>{let x=input.value.trim();if(f.kind==='currency'&&x){let n=Number(x.replace(/[$,]/g,''));if(!Number.isFinite(n)||n<0){alert('Enter a valid purchase price');return}x=n;input.value=n.toLocaleString('en-US',{style:'currency',currency:'USD'})}if(f.kind==='date'&&x&&!['waived','n/a','not applicable'].includes(x.toLowerCase())){let m=x.match(/^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{2})$/);if(!m){alert('Enter date as MM/DD/YY');return}let dt=new Date(Date.UTC(2000+Number(m[3]),Number(m[1])-1,Number(m[2])));if(dt.getUTCMonth()+1!==Number(m[1])||dt.getUTCDate()!==Number(m[2])){alert('Invalid calendar date');return}x=dt.toISOString().slice(0,10);input.value=dateDisplay(x)}r.values[i]=x===''?null:x;update()}});update();root.scrollIntoView({behavior:'smooth'})} $('active').onclick=()=>{tab='Active Deals';render()};$('closed').onclick=()=>{tab='Closed Deals';render()};$('search').oninput=render;$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='team-elysse-local.json';a.click();URL.revokeObjectURL(a.href)};$('reset').onclick=()=>{if(confirm('Discard local edits?')){data=structuredClone(seed);save();render()}};render();</script></html>
