@@ -1,0 +1,1 @@
+{"name":"deal-tracker","version":"0.3.0","private":true,"scripts":{"test":"node test.js && node --test tests/pilot.test.js"},"engines":{"node":"22.x"}}
