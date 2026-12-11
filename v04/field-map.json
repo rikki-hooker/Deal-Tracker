@@ -1,0 +1,386 @@
+[
+  {
+    "id": "f01",
+    "label": "Property Address",
+    "owner": "review",
+    "source": "Property address not returned; never substitute deal name automatically"
+  },
+  {
+    "id": "f02",
+    "label": "Client Name",
+    "owner": "fub",
+    "source": "people[].name"
+  },
+  {
+    "id": "f03",
+    "label": "Deal Status",
+    "owner": "review",
+    "source": "status and stageName; Active is not equivalent to open pipeline stage"
+  },
+  {
+    "id": "f04",
+    "label": "Side",
+    "owner": "review",
+    "source": "pipelineName Buyers/Sellers"
+  },
+  {
+    "id": "f05",
+    "label": "Closing Date",
+    "owner": "review",
+    "source": "projectedCloseDate is projected, not actual"
+  },
+  {
+    "id": "purchase_price",
+    "label": "Purchase Price",
+    "owner": "fub",
+    "source": "price"
+  },
+  {
+    "id": "f07",
+    "label": "Seller consultation Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f08",
+    "label": "Seller consultation Follow Up Sent",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f09",
+    "label": "Listing Agreement Sent",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f10",
+    "label": "Listing Agreement Signed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f11",
+    "label": "Seller disclosures Sent",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f12",
+    "label": "Seller disclosures Signed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f13",
+    "label": "Pre-List Inspection / Repairs Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f14",
+    "label": "Pre-List Inspection / Repairs Conducted",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f15",
+    "label": "Pre-List Inspection / Repairs Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f16",
+    "label": "Photography And Marketing Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f17",
+    "label": "Photography And Marketing Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f18",
+    "label": "Sign Install Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f19",
+    "label": "Sign Install Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f20",
+    "label": "Listing Load Added",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f21",
+    "label": "Flyers + Marketing Ordered",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f22",
+    "label": "Flyers + Marketing Picked Up",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f23",
+    "label": "Listing Live In MLS Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f24",
+    "label": "Open Houses Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f25",
+    "label": "Additional Open Houses Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f26",
+    "label": "Earnest Money Delivery + Instructions Sent",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f27",
+    "label": "Earnest Money Due",
+    "owner": "fub",
+    "source": "earnestMoneyDueDate"
+  },
+  {
+    "id": "f28",
+    "label": "Earnest Money Delivered",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f29",
+    "label": "Seller Disclosures Delivered",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f30",
+    "label": "Seller Disclosures Signed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f31",
+    "label": "LBP + Asbestos Disclosures Apply",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f32",
+    "label": "Tank Locate Applies",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f33",
+    "label": "Buyer Standard Inspections Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f34",
+    "label": "Buyer Standard Inspection Conducted",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f35",
+    "label": "Inspections Due",
+    "owner": "review",
+    "source": "dueDiligenceDate may differ from inspection deadline"
+  },
+  {
+    "id": "f36",
+    "label": "Additional Inspections Needed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f37",
+    "label": "Additional Inspections Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f38",
+    "label": "Additional Inspections Conducted",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f39",
+    "label": "Inspections Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f40",
+    "label": "Title Report Received",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f41",
+    "label": "Title Report Reviewed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f42",
+    "label": "HOA?",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f43",
+    "label": "Hoa Documents Received (If Applicable) ",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f44",
+    "label": "Hoa Documents Reviewed (If Applicable) ",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f45",
+    "label": "Appraisal Needed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f46",
+    "label": "Appraisal Due",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f47",
+    "label": "Appraisal Ordered",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f48",
+    "label": "Appraisal Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f49",
+    "label": "Appraisal In",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f50",
+    "label": "Loan / Financing Contingency Applies",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f51",
+    "label": "Conditional Approval Issued",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f52",
+    "label": "Clear To Close",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f53",
+    "label": "Repair Completion Deadline",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f54",
+    "label": "Repairs Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f55",
+    "label": "Repairs Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f56",
+    "label": "Signing Appointment Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f57",
+    "label": "Closed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f58",
+    "label": "Keys / Possession Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f59",
+    "label": "Sign + Lockbox Removal Scheduled",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f60",
+    "label": "MLS Marked Closed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f61",
+    "label": "FUB Stage Closed + address added",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f62",
+    "label": "FUB Address, Anniversary, and Deal Updated",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "f63",
+    "label": "Client Follow-Up + Referral / Review Ask Completed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  },
+  {
+    "id": "postcard_mailed",
+    "label": "Post Card Mailed",
+    "owner": "tracker",
+    "source": "No equivalent verified; preserve independently"
+  }
+]
