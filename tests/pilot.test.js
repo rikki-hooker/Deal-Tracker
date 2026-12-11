@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const {verify,allowed,deals,escapeHtml}=require('../lib/pilot');
+const c={context:'person',account:{id:1},user:{id:2},person:{id:3}};
+const e={FUB_ACCOUNT_ID:'1',FUB_PILOT_USER_ID:'2',FUB_PILOT_PERSON_ID:'3',FUB_PILOT_DEAL_ID:'4',FUB_LIVE_READS:'true',FUB_API_KEY:'fake',FUB_SYSTEM:'fake',FUB_SYSTEM_KEY:'fake'};
+test('signature verification and tampering',()=>{const raw=Buffer.from(JSON.stringify(c)).toString('base64url');const sig=crypto.createHmac('sha256','fake').update(raw).digest('hex');assert.deepEqual(verify(raw,sig,'fake'),c);assert.equal(verify(raw+'A',sig,'fake'),null);assert.equal(verify(raw,sig,''),null);assert.equal(verify(raw,'x','fake'),null);});
+test('account user contact allowlist',()=>{assert(allowed(c,e));for(const k of ['account','user','person'])assert(!allowed({...c,[k]:{id:99}},e));});
+test('read-only request and deal allowlist',async()=>{const result=await deals(c,e,async(url,opts)=>{assert.equal(url.href,'https://api.followupboss.com/v1/deals?personId=3');assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');return {ok:true,json:async()=>({deals:[{id:4,name:'Demo'},{id:5,name:'Other'}]})};});assert.equal(result.deals.length,1);assert.equal(result.deals[0].id,4);});
+test('disabled live reads and upstream errors fail closed',async()=>{await assert.rejects(deals(c,{...e,FUB_LIVE_READS:'false'},()=>assert.fail()));await assert.rejects(deals(c,e,async()=>({ok:false})));});
+test('HTML escaping',()=>assert.equal(escapeHtml('<script>'), '&lt;script&gt;'));
