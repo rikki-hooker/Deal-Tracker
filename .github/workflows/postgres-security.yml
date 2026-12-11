@@ -32,3 +32,9 @@ jobs:
 
       - run: node v044/integration-test.js
         if: github.ref == 'refs/heads/v0.4.4-integration'
+      - run: npm install --no-save --package-lock=false pg@8.16.3 playwright@1.56.1
+        if: github.ref == 'refs/heads/v0.4.4-integration'
+      - run: npx playwright install --with-deps chromium
+        if: github.ref == 'refs/heads/v0.4.4-integration'
+      - run: node v044/browser-test.js
+        if: github.ref == 'refs/heads/v0.4.4-integration'
