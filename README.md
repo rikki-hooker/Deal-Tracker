@@ -25,3 +25,5 @@ Open `index.html` in a browser. Run `node test.js` to execute the basic tests. N
 
 ## FUB feasibility confirmation — December 2026
 FUB support confirmed private contact-profile and Inbox sidebar embedding, contact-linked deal selection, Deals API reads and updates including Deal Custom Fields, and deal lifecycle webhooks. Deals-page, individual-deal and full-page embedded placement are not supported. Private apps do not require public review. The project owner reports system registration completed on December 11, 2026. Credentials must remain outside this public repository. Next implementation: secure HTTPS backend, verified embedded context, contact-linked read-only pilot, stable field-ID progress rules and isolated checklist storage. No live integration or webhook registration has been implemented yet.
+
+The project owner also reports creation of a dedicated FUB API key. Live credential validation remains pending. Initial integration testing will be read-only; secrets must be configured exclusively in the hosting provider's server-side environment.
