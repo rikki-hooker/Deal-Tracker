@@ -1,7 +1,7 @@
 name: Isolated PostgreSQL security
 on:
   push:
-    branches: [v0.4.3-security]
+    branches: [v0.4.3-security, v0.4.4-integration]
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,6 @@ jobs:
       - run: node v043/restore-test.js
         env:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+
+      - run: node v044/integration-test.js
+        if: github.ref == 'refs/heads/v0.4.4-integration'
