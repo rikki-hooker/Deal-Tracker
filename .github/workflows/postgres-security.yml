@@ -26,5 +26,6 @@ jobs:
       - run: npm install --no-save --package-lock=false pg@8.16.3
       - run: npm test
       - run: node v043/postgres-test.js
-      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
       - run: node v043/restore-test.js
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
