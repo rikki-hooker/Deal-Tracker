@@ -1,7 +1,7 @@
 name: Deal Tracker security tests
 on:
   push:
-    branches: [v0.3.1-diagnostics, v0.4.0-foundation]
+    branches: [v0.3.1-diagnostics, v0.4.0-foundation, v0.4.1-interface]
   workflow_dispatch:
 permissions:
   contents: read
