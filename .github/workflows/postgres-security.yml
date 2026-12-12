@@ -58,3 +58,8 @@ jobs:
 
       - run: node v046/test.js
         if: github.ref == 'refs/heads/v0.4.6-readiness'
+
+      - run: node v046/expanded-test.js
+        if: github.ref == 'refs/heads/v0.4.6-readiness'
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
