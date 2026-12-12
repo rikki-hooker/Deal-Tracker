@@ -79,3 +79,9 @@ jobs:
         if: github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
         env:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+
+      - name: V0.4.8 isolated TLS acceptance
+        if: github.ref == 'refs/heads/v0.4.8-release'
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/tracker-test-key.pem -out /tmp/tracker-test-cert.pem -days 1 -subj /CN=fictional
+          node v048/test.js
