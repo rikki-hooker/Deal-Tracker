@@ -72,3 +72,10 @@ jobs:
 
       - run: node v047/atomic-test.js
         if: github.ref == 'refs/heads/v0.4.7-deployment'
+
+      - run: node v047/browser-test.js
+        if: github.ref == 'refs/heads/v0.4.7-deployment'
+      - run: node v047/recovery-test.js
+        if: github.ref == 'refs/heads/v0.4.7-deployment'
+        env:
+          TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
