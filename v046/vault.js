@@ -1,0 +1,3 @@
+const crypto=require('node:crypto');
+function vault(key){if(!Buffer.isBuffer(key)||key.length!==32)throw Error('Configuration');return {seal(value,scope){const iv=crypto.randomBytes(12),c=crypto.createCipheriv('aes-256-gcm',key,iv);c.setAAD(Buffer.from(scope));return Buffer.concat([iv,c.update(JSON.stringify(value)),c.final(),c.getAuthTag()]).toString('base64url')},open(value,scope){const b=Buffer.from(value,'base64url'),d=crypto.createDecipheriv('aes-256-gcm',key,b.subarray(0,12));d.setAAD(Buffer.from(scope));d.setAuthTag(b.subarray(-16));return JSON.parse(Buffer.concat([d.update(b.subarray(12,-16)),d.final()]).toString())}}}
+module.exports={vault};
