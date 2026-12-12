@@ -34,6 +34,15 @@ jobs:
         if: github.ref == 'refs/heads/v0.4.4-integration'
       - run: npm install --no-save --package-lock=false pg@8.16.3 playwright@1.56.1
         if: github.ref == 'refs/heads/v0.4.4-integration'
+      - name: Disable unrelated Microsoft apt feed on ephemeral runner
+        if: github.ref == 'refs/heads/v0.4.4-integration'
+        run: |
+          for source in /etc/apt/sources.list.d/*; do
+            [ -f "$source" ] || continue
+            if grep -q 'packages.microsoft.com/ubuntu/24.04/prod' "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
       - run: npx playwright install --with-deps chromium
         if: github.ref == 'refs/heads/v0.4.4-integration'
       - run: node v044/browser-test.js
