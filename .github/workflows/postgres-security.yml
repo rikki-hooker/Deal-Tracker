@@ -1,7 +1,7 @@
 name: Isolated PostgreSQL security
 on:
   push:
-    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication, v0.4.6-readiness, v0.4.7-deployment]
+    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication, v0.4.6-readiness, v0.4.7-deployment, v0.4.8-release]
 permissions:
   contents: read
 jobs:
@@ -19,11 +19,11 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://postgres:fictional-test-only@localhost:5432/tracker_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - run: npm install --no-save --package-lock=false pg@8.16.3
+      - run: npm install --ignore-scripts
       - run: npm test
       - run: node v043/postgres-test.js
       - run: node v043/restore-test.js
@@ -32,7 +32,7 @@ jobs:
 
       - run: node v044/integration-test.js
         if: github.ref != 'refs/heads/v0.4.3-security'
-      - run: npm install --no-save --package-lock=false pg@8.16.3 playwright@1.56.1
+      - run: npm ls pg playwright
         if: github.ref != 'refs/heads/v0.4.3-security'
       - name: Disable unrelated Microsoft apt feed on ephemeral runner
         if: github.ref != 'refs/heads/v0.4.3-security'
@@ -49,33 +49,33 @@ jobs:
         if: github.ref != 'refs/heads/v0.4.3-security'
 
       - run: node v045/test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v045/state-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
       - run: node v045/iframe-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v046/test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v046/expanded-test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
         env:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
 
       - run: node v046/browser-test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v047/test.js
-        if: github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v047/atomic-test.js
-        if: github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
 
       - run: node v047/browser-test.js
-        if: github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
       - run: node v047/recovery-test.js
-        if: github.ref == 'refs/heads/v0.4.7-deployment'
+        if: github.ref == 'refs/heads/v0.4.7-deployment' || github.ref == 'refs/heads/v0.4.8-release'
         env:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
