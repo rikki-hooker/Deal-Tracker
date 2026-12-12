@@ -50,3 +50,8 @@ jobs:
 
       - run: node v045/test.js
         if: github.ref == 'refs/heads/v0.4.5-authentication'
+
+      - run: node v045/state-test.js
+        if: github.ref == 'refs/heads/v0.4.5-authentication'
+      - run: node v045/iframe-test.js
+        if: github.ref == 'refs/heads/v0.4.5-authentication'
