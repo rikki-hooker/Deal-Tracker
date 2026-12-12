@@ -1,7 +1,7 @@
 name: Isolated PostgreSQL security
 on:
   push:
-    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication, v0.4.6-readiness]
+    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication, v0.4.6-readiness, v0.4.7-deployment]
 permissions:
   contents: read
 jobs:
@@ -49,20 +49,23 @@ jobs:
         if: github.ref != 'refs/heads/v0.4.3-security'
 
       - run: node v045/test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
 
       - run: node v045/state-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
       - run: node v045/iframe-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
 
       - run: node v046/test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
 
       - run: node v046/expanded-test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
         env:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
 
       - run: node v046/browser-test.js
-        if: github.ref == 'refs/heads/v0.4.6-readiness'
+        if: github.ref == 'refs/heads/v0.4.6-readiness' || github.ref == 'refs/heads/v0.4.7-deployment'
+
+      - run: node v047/test.js
+        if: github.ref == 'refs/heads/v0.4.7-deployment'
