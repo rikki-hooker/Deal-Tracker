@@ -69,3 +69,6 @@ jobs:
 
       - run: node v047/test.js
         if: github.ref == 'refs/heads/v0.4.7-deployment'
+
+      - run: node v047/atomic-test.js
+        if: github.ref == 'refs/heads/v0.4.7-deployment'
