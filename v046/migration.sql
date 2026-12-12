@@ -1,0 +1,10 @@
+BEGIN;
+CREATE TABLE tracker_oauth_tokens(scope text PRIMARY KEY,ciphertext text NOT NULL);
+REVOKE ALL ON tracker_oauth_tokens FROM PUBLIC,tracker_runtime;
+GRANT SELECT,INSERT,UPDATE,DELETE ON tracker_oauth_tokens TO tracker_auth;
+CREATE INDEX tracker_sessions_expiry ON tracker_sessions(expires);
+CREATE INDEX tracker_challenges_expiry ON tracker_challenges(expires);
+CREATE INDEX tracker_oauth_states_expiry ON tracker_oauth_states(expires);
+CREATE INDEX tracker_rate_windows_bucket ON tracker_rate_windows(bucket);
+GRANT DELETE ON tracker_rate_windows TO tracker_auth;
+COMMIT;
