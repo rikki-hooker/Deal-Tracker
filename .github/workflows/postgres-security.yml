@@ -1,7 +1,7 @@
 name: Isolated PostgreSQL security
 on:
   push:
-    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication]
+    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication, v0.4.6-readiness]
 permissions:
   contents: read
 jobs:
@@ -49,9 +49,12 @@ jobs:
         if: github.ref != 'refs/heads/v0.4.3-security'
 
       - run: node v045/test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
 
       - run: node v045/state-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
       - run: node v045/iframe-test.js
-        if: github.ref == 'refs/heads/v0.4.5-authentication'
+        if: github.ref == 'refs/heads/v0.4.5-authentication' || github.ref == 'refs/heads/v0.4.6-readiness'
+
+      - run: node v046/test.js
+        if: github.ref == 'refs/heads/v0.4.6-readiness'
