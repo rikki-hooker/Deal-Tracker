@@ -1,0 +1,24 @@
+name: Generate release lockfile
+on:
+  push:
+    branches: [v0.4.8-release]
+    paths: [.github/workflows/lockfile.yml]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm install --package-lock-only --ignore-scripts
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Emit generated lockfile for review
+        run: |
+          echo LOCKFILE_BEGIN
+          base64 -w0 package-lock.json
+          echo
+          echo LOCKFILE_END
