@@ -1,7 +1,7 @@
 name: Isolated PostgreSQL security
 on:
   push:
-    branches: [v0.4.3-security, v0.4.4-integration]
+    branches: [v0.4.3-security, v0.4.4-integration, v0.4.5-authentication]
 permissions:
   contents: read
 jobs:
@@ -31,11 +31,11 @@ jobs:
           TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
 
       - run: node v044/integration-test.js
-        if: github.ref == 'refs/heads/v0.4.4-integration'
+        if: github.ref != 'refs/heads/v0.4.3-security'
       - run: npm install --no-save --package-lock=false pg@8.16.3 playwright@1.56.1
-        if: github.ref == 'refs/heads/v0.4.4-integration'
+        if: github.ref != 'refs/heads/v0.4.3-security'
       - name: Disable unrelated Microsoft apt feed on ephemeral runner
-        if: github.ref == 'refs/heads/v0.4.4-integration'
+        if: github.ref != 'refs/heads/v0.4.3-security'
         run: |
           for source in /etc/apt/sources.list.d/*; do
             [ -f "$source" ] || continue
@@ -44,6 +44,9 @@ jobs:
             fi
           done
       - run: npx playwright install --with-deps chromium
-        if: github.ref == 'refs/heads/v0.4.4-integration'
+        if: github.ref != 'refs/heads/v0.4.3-security'
       - run: node v044/browser-test.js
-        if: github.ref == 'refs/heads/v0.4.4-integration'
+        if: github.ref != 'refs/heads/v0.4.3-security'
+
+      - run: node v045/test.js
+        if: github.ref == 'refs/heads/v0.4.5-authentication'
